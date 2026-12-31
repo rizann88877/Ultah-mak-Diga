@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Mama Diga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Kanvas konfeti emas & cream -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Kontrol mengambang (Musik & Konfeti) -->
+  <div class="floating-controls" role="region" aria-label="Kontrol perayaan">
+    <button id="music-toggle" class="control-btn" type="button" aria-pressed="false" title="Putar musik ulang tahun">
+      <span class="btn-icon" aria-hidden="true">♪</span>
+      <span class="btn-label">Putar Musik</span>
+    </button>
+    <button id="confetti-trigger" class="control-btn control-btn--gold" type="button" title="Tabur konfeti">
+      <span class="btn-icon" aria-hidden="true">✦</span>
+      <span class="btn-label">Konfeti</span>
+    </button>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <svg class="floral-corner floral-corner--tl" viewBox="0 0 180 180" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12,165 C25,110 55,65 115,35 C135,25 155,20 172,18" />
+        <path d="M22,135 C48,125 65,105 72,82" />
+        <path d="M52,95 C80,92 102,78 115,55" />
+        <path d="M88,60 C115,62 138,52 152,36" />
+      </g>
+      <circle cx="72" cy="80" r="9" fill="#D8A79E" opacity="0.55" />
+      <circle cx="116" cy="54" r="11" fill="#E5C77B" opacity="0.55" />
+      <circle cx="152" cy="35" r="7" fill="#D8A79E" opacity="0.45" />
+      <ellipse cx="44" cy="122" rx="12" ry="5" transform="rotate(-32 44 122)" fill="#8E9B7E" opacity="0.45" />
+      <ellipse cx="98" cy="79" rx="13" ry="5" transform="rotate(-24 98 79)" fill="#8E9B7E" opacity="0.45" />
+    </svg>
+
+    <svg class="floral-corner floral-corner--br" viewBox="0 0 180 180" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12,165 C25,110 55,65 115,35 C135,25 155,20 172,18" />
+        <path d="M22,135 C48,125 65,105 72,82" />
+        <path d="M52,95 C80,92 102,78 115,55" />
+        <path d="M88,60 C115,62 138,52 152,36" />
+      </g>
+      <circle cx="72" cy="80" r="9" fill="#D8A79E" opacity="0.55" />
+      <circle cx="116" cy="54" r="11" fill="#E5C77B" opacity="0.55" />
+      <circle cx="152" cy="35" r="7" fill="#D8A79E" opacity="0.45" />
+      <ellipse cx="44" cy="122" rx="12" ry="5" transform="rotate(-32 44 122)" fill="#8E9B7E" opacity="0.45" />
+      <ellipse cx="98" cy="79" rx="13" ry="5" transform="rotate(-24 98 79)" fill="#8E9B7E" opacity="0.45" />
+    </svg>
+
+    <div class="hero-content reveal">
+      <p class="hero-eyebrow">Hari Istimewa Penuh Syukur</p>
+      <h1 class="hero-title">Selamat Ulang Tahun,<br /><span>Mama Diga</span></h1>
+      <div class="gold-divider" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
+      <p class="hero-subtitle">
+        Terima kasih atas kasih sayang yang tak pernah padam, doa yang selalu mengiringi setiap langkah,
+        dan kehangatan yang selalu Mama hadirkan di rumah.
+      </p>
+      <button id="open-surprise-btn" class="primary-btn" type="button">
+        Buka Kejutan
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Bagian Amplop Surat Interaktif -->
+    <section id="surat-section" class="section reveal">
+      <div class="section-header">
+        <p class="section-kicker">Sepucuk Pesan</p>
+        <h2 class="section-title">Surat &amp; Doa untuk Mama</h2>
+        <p class="section-desc">Ketuk amplop di bawah ini untuk membuka ucapan spesial.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Buka amplop surat ucapan">
+          <div class="envelope-back"></div>
+          <div class="letter-card">
+            <p class="letter-salutation">Untuk Mama Diga tersayang,</p>
+            <p>
+              Di hari ulang tahun Mama ini, kami bersyukur atas setiap senyum, kesabaran,
+              dan cinta tanpa syarat yang selalu Mama berikan untuk keluarga.
+            </p>
+            <p>
+              Semoga Allah SWT senantiasa melimpahkan kesehatan, umur yang panjang penuh berkah,
+              ketenangan hati, dan kebahagiaan yang tak terhingga di setiap hari-hari Mama.
+            </p>
+            <p class="letter-sign">Dengan segenap cinta,<br />Keluarga Tercinta</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">M</div>
+        </div>
+        <button id="toggle-letter-btn" class="secondary-btn" type="button">
+          Buka Amplop
+        </button>
+      </div>
+    </section>
+
+    <!-- Bagian Video Kenangan -->
+    <section id="video-section" class="section section--tinted reveal">
+      <div class="section-header">
+        <p class="section-kicker">Momen Berharga</p>
+        <h2 class="section-title">Video Kenangan untuk Mama Diga</h2>
+        <p class="section-desc">
+          Putar video ucapan atau momen spesial yang tersimpan di folder <code>video/</code>.
+        </p>
+      </div>
+
+      <div class="video-stage">
+        <div class="video-card">
+          <div class="video-frame">
+            <video id="memory-video" class="memory-video" controls playsinline preload="metadata">
+              <source src="video/kenangan.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+            <div id="video-placeholder" class="video-placeholder" hidden>
+              <div class="video-placeholder-icon" aria-hidden="true">▶</div>
+              <p class="video-placeholder-title">Belum ada video yang dimuat</p>
+              <p class="video-placeholder-desc">
+                Simpan file video dengan nama <code>kenangan.mp4</code> di dalam folder <code>video/</code>,
+                atau pilih langsung file video Anda di bawah ini.
+              </p>
+              <label class="secondary-btn video-upload-label" for="video-file-input">
+                Pilih File Video
+              </label>
+              <input id="video-file-input" type="file" accept="video/*" hidden />
+            </div>
+          </div>
+          <div class="video-footer">
+            <span id="video-status" class="video-status">Memuat video dari folder <code>video/</code>...</span>
+            <label class="video-switch-link" for="video-file-input">Ganti Video</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Kue & Tiup Lilin Interaktif -->
+    <section id="kue-section" class="section reveal">
+      <div class="section-header">
+        <p class="section-kicker">Momen Harapan</p>
+        <h2 class="section-title">Buat Harapan &amp; Tiup Lilinnya</h2>
+        <p class="section-desc">Pejamkan mata sejenak, panjatkan doa terbaik, lalu tiup lilinnya ya, Ma.</p>
+      </div>
+
+      <div class="cake-stage">
+        <div id="cake" class="cake" aria-label="Kue ulang tahun dengan tiga lilin menyala">
+          <div class="candles">
+            <div class="candle">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle candle--tall">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+          </div>
+          <div class="cake-top">
+            <div class="icing-drip"></div>
+          </div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <p id="cake-message" class="cake-message" aria-live="polite">
+          Lilin masih menyala—klik tombol di bawah untuk meniupnya!
+        </p>
+
+        <div class="cake-actions">
+          <button id="blow-candles-btn" class="primary-btn" type="button">
+            Tiup Lilin &amp; Buat Harapan
+          </button>
+          <button id="relight-candles-btn" class="secondary-btn" type="button" hidden>
+            Nyalakan Lagi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Kotak Ucapan & Doa Keluarga -->
+    <section id="ucapan-section" class="section section--tinted reveal">
+      <div class="section-header">
+        <p class="section-kicker">Buku Tamu Keluarga</p>
+        <h2 class="section-title">Ucapan &amp; Doa untuk Mama Diga</h2>
+        <p class="section-desc">Tuliskan ucapan manis atau doa terbaik untuk Mama di sini.</p>
+      </div>
+
+      <div class="wishes-layout">
+        <form id="wish-form" class="wish-form">
+          <div class="form-group">
+            <label for="wish-name">Nama Pengirim</label>
+            <input
+              id="wish-name"
+              type="text"
+              placeholder="Contoh: Diga / Anak &amp; Menantu"
+              maxlength="50"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="wish-text">Ucapan &amp; Doa</label>
+            <textarea
+              id="wish-text"
+              rows="4"
+              placeholder="Tulis doa dan harapan terbaik untuk Mama..."
+              maxlength="300"
+              required
+            ></textarea>
+          </div>
+          <button class="primary-btn primary-btn--full" type="submit">
+            Kirim Ucapan
+          </button>
+        </form>
+
+        <div id="wishes-list" class="wishes-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="gold-divider" aria-hidden="true">
+      <span></span><i>✦</i><span></span>
+    </div>
+    <p class="footer-title">Selamat Ulang Tahun, Mama Diga</p>
+    <p class="footer-sub">Dibuat dengan penuh cinta &amp; doa hangat dari keluarga.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
