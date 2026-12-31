@@ -146,6 +146,79 @@
       </div>
     </section>
 
+    <!-- Bagian Dua Kejutan Spesial (Bapak & Suami) -->
+    <section id="kejutan-keluarga-section" class="section reveal">
+      <div class="section-header">
+        <p class="section-kicker">Kejutan Spesial</p>
+        <h2 class="section-title">Pesan dari Bapak &amp; Suami</h2>
+        <p class="section-desc">
+          Dua kejutan hangat yang tersimpan di folder <code>bapak/</code> dan <code>suami/</code>.
+        </p>
+      </div>
+
+      <div class="surprise-grid">
+        <!-- Kejutan 1: Bapak -->
+        <div class="video-card">
+          <div class="surprise-card-header">
+            <span class="surprise-badge">Kejutan 1</span>
+            <h3 class="surprise-card-title">Dari Bapak</h3>
+          </div>
+          <div class="video-frame">
+            <video id="bapak-video" class="memory-video" controls playsinline preload="metadata">
+              <source src="bapak/video.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+            <div id="bapak-placeholder" class="video-placeholder" hidden>
+              <div class="video-placeholder-icon" aria-hidden="true">▶</div>
+              <p class="video-placeholder-title">Belum ada video dari Bapak</p>
+              <p class="video-placeholder-desc">
+                Simpan file video dengan nama <code>video.mp4</code> di folder <code>bapak/</code>,
+                atau pilih langsung file video di bawah ini.
+              </p>
+              <label class="secondary-btn video-upload-label" for="bapak-file-input">
+                Pilih File Video
+              </label>
+              <input id="bapak-file-input" type="file" accept="video/*" hidden />
+            </div>
+          </div>
+          <div class="video-footer">
+            <span id="bapak-status" class="video-status">Memuat video dari <code>bapak/video.mp4</code>...</span>
+            <label class="video-switch-link" for="bapak-file-input">Ganti Video</label>
+          </div>
+        </div>
+
+        <!-- Kejutan 2: Suami -->
+        <div class="video-card">
+          <div class="surprise-card-header">
+            <span class="surprise-badge">Kejutan 2</span>
+            <h3 class="surprise-card-title">Dari Suami</h3>
+          </div>
+          <div class="video-frame">
+            <video id="suami-video" class="memory-video" controls playsinline preload="metadata">
+              <source src="suami/video.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+            <div id="suami-placeholder" class="video-placeholder" hidden>
+              <div class="video-placeholder-icon" aria-hidden="true">▶</div>
+              <p class="video-placeholder-title">Belum ada video dari Suami</p>
+              <p class="video-placeholder-desc">
+                Simpan file video dengan nama <code>video.mp4</code> di folder <code>suami/</code>,
+                atau pilih langsung file video di bawah ini.
+              </p>
+              <label class="secondary-btn video-upload-label" for="suami-file-input">
+                Pilih File Video
+              </label>
+              <input id="suami-file-input" type="file" accept="video/*" hidden />
+            </div>
+          </div>
+          <div class="video-footer">
+            <span id="suami-status" class="video-status">Memuat video dari <code>suami/video.mp4</code>...</span>
+            <label class="video-switch-link" for="suami-file-input">Ganti Video</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Bagian Kue & Tiup Lilin Interaktif -->
     <section id="kue-section" class="section reveal">
       <div class="section-header">

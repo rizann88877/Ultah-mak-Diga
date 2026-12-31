@@ -102,55 +102,83 @@
     setEnvelopeState(!envelope.classList.contains("open"));
   });
 
-  // 3. Pemutar Video Kenangan (folder video/ & pilih file lokal)
-  const memoryVideo = document.getElementById("memory-video");
-  const videoPlaceholder = document.getElementById("video-placeholder");
-  const videoFileInput = document.getElementById("video-file-input");
-  const videoStatus = document.getElementById("video-status");
-  let activeObjectUrl = null;
+  // 3. Pemutar Video Kenangan & Kejutan (folder video/, bapak/, suami/ & pilih file lokal)
+  function setupVideoPlayer({ videoId, placeholderId, fileInputId, statusId, defaultPath }) {
+    const videoEl = document.getElementById(videoId);
+    const placeholderEl = document.getElementById(placeholderId);
+    const fileInputEl = document.getElementById(fileInputId);
+    const statusEl = document.getElementById(statusId);
+    if (!videoEl || !placeholderEl || !fileInputEl || !statusEl) return;
 
-  function showVideoPlaceholder() {
-    videoPlaceholder.hidden = false;
-    videoStatus.innerHTML = 'Simpan video sebagai <code>video/kenangan.mp4</code> atau pilih file video.';
-  }
+    let activeObjectUrl = null;
 
-  function hideVideoPlaceholder(labelText) {
-    videoPlaceholder.hidden = true;
-    videoStatus.textContent = labelText;
-  }
-
-  memoryVideo.addEventListener("loadeddata", () => {
-    if (!activeObjectUrl) {
-      hideVideoPlaceholder("Memutar video dari folder video/kenangan.mp4");
+    function showPlaceholder() {
+      placeholderEl.hidden = false;
+      statusEl.innerHTML = `Simpan video sebagai <code>${defaultPath}</code> atau pilih file video.`;
     }
-  });
 
-  memoryVideo.addEventListener("error", () => {
-    if (!activeObjectUrl) {
-      showVideoPlaceholder();
+    function hidePlaceholder(labelText) {
+      placeholderEl.hidden = true;
+      statusEl.textContent = labelText;
     }
-  });
 
-  const videoSource = memoryVideo.querySelector("source");
-  if (videoSource) {
-    videoSource.addEventListener("error", () => {
+    videoEl.addEventListener("loadeddata", () => {
       if (!activeObjectUrl) {
-        showVideoPlaceholder();
+        hidePlaceholder(`Memutar video dari ${defaultPath}`);
       }
+    });
+
+    videoEl.addEventListener("error", () => {
+      if (!activeObjectUrl) {
+        showPlaceholder();
+      }
+    });
+
+    const sourceEl = videoEl.querySelector("source");
+    if (sourceEl) {
+      sourceEl.addEventListener("error", () => {
+        if (!activeObjectUrl) {
+          showPlaceholder();
+        }
+      });
+    }
+
+    fileInputEl.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+      }
+      activeObjectUrl = URL.createObjectURL(file);
+      videoEl.src = activeObjectUrl;
+      videoEl.load();
+      hidePlaceholder(`Video dipilih: ${file.name}`);
     });
   }
 
-  videoFileInput.addEventListener("change", (event) => {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
+  setupVideoPlayer({
+    videoId: "memory-video",
+    placeholderId: "video-placeholder",
+    fileInputId: "video-file-input",
+    statusId: "video-status",
+    defaultPath: "video/kenangan.mp4",
+  });
 
-    if (activeObjectUrl) {
-      URL.revokeObjectURL(activeObjectUrl);
-    }
-    activeObjectUrl = URL.createObjectURL(file);
-    memoryVideo.src = activeObjectUrl;
-    memoryVideo.load();
-    hideVideoPlaceholder(`Video dipilih: ${file.name}`);
+  setupVideoPlayer({
+    videoId: "bapak-video",
+    placeholderId: "bapak-placeholder",
+    fileInputId: "bapak-file-input",
+    statusId: "bapak-status",
+    defaultPath: "bapak/video.mp4",
+  });
+
+  setupVideoPlayer({
+    videoId: "suami-video",
+    placeholderId: "suami-placeholder",
+    fileInputId: "suami-file-input",
+    statusId: "suami-status",
+    defaultPath: "suami/video.mp4",
   });
 
   // 4. Kue & Tiup Lilin Interaktif

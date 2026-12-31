@@ -491,6 +491,48 @@ body {
   text-underline-offset: 3px;
 }
 
+/* Dua Kejutan (Bapak & Suami) */
+.surprise-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.surprise-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.surprise-badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(201, 162, 77, 0.18);
+  color: var(--gold-dark);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.surprise-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-main);
+}
+
+@media (max-width: 820px) {
+  .surprise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Kue & Lilin Interaktif */
 .cake-stage {
   max-width: 520px;
