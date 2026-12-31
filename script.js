@@ -158,14 +158,6 @@
   }
 
   setupVideoPlayer({
-    videoId: "memory-video",
-    placeholderId: "video-placeholder",
-    fileInputId: "video-file-input",
-    statusId: "video-status",
-    defaultPath: "video/gemini_generated_video_4d545bab.mp4",
-  });
-
-  setupVideoPlayer({
     videoId: "bapak-video",
     placeholderId: "bapak-placeholder",
     fileInputId: "bapak-file-input",
@@ -178,7 +170,7 @@
     placeholderId: "suami-placeholder",
     fileInputId: "suami-file-input",
     statusId: "suami-status",
-    defaultPath: "suami/537e84ee-a55a-4a6b-817c-6d4b5046b730.mp4",
+    defaultPath: "suami/video.mp4",
   });
 
   // 4. Kue & Tiup Lilin Interaktif
