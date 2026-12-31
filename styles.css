@@ -396,6 +396,12 @@ body {
   border-radius: 18px;
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.video-card .video-footer {
+  margin-top: auto;
 }
 
 .video-frame {
