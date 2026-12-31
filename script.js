@@ -174,46 +174,12 @@
     relightBtn.hidden = true;
   });
 
-  // 5. Musik Latar Lembut (Web Audio API - "Happy Birthday")
+  // 5. Musik Latar Lembut (MP3 - Tulus Monokrom Cover)
   const musicToggle = document.getElementById("music-toggle");
-  let audioCtx = null;
+  const bgMusic = new Audio("musik/monokrom-cover.mp3");
+  bgMusic.loop = true;
+  bgMusic.volume = 0.6;
   let isPlaying = false;
-  let melodyTimer = null;
-  let noteIndex = 0;
-
-  // Frekuensi (Hz) & durasi (detik) untuk melodi "Happy Birthday"
-  const melody = [
-    [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [349.23, 0.55], [329.63, 0.95],
-    [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [392.0, 0.55], [349.23, 0.95],
-    [261.63, 0.35], [261.63, 0.25], [523.25, 0.55], [440.0, 0.55], [349.23, 0.55], [329.63, 0.55], [293.66, 0.85],
-    [466.16, 0.35], [466.16, 0.25], [440.0, 0.55], [349.23, 0.55], [392.0, 0.55], [349.23, 1.05],
-  ];
-
-  function playNote(freq, duration) {
-    if (!audioCtx || !isPlaying) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration + 0.02);
-  }
-
-  function scheduleNextNote() {
-    if (!isPlaying) return;
-    const [freq, dur] = melody[noteIndex];
-    playNote(freq, dur);
-    noteIndex = (noteIndex + 1) % melody.length;
-    melodyTimer = setTimeout(scheduleNextNote, dur * 1000);
-  }
 
   function updateMusicButton() {
     const label = musicToggle.querySelector(".btn-label");
@@ -221,24 +187,26 @@
     label.textContent = isPlaying ? "Jeda Musik" : "Putar Musik";
   }
 
+  bgMusic.addEventListener("ended", () => {
+    if (!bgMusic.loop) {
+      isPlaying = false;
+      updateMusicButton();
+    }
+  });
+
   musicToggle.addEventListener("click", async () => {
-    if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === "suspended") {
-      await audioCtx.resume();
-    }
-
-    isPlaying = !isPlaying;
-    updateMusicButton();
-
     if (isPlaying) {
-      noteIndex = 0;
-      scheduleNextNote();
-    } else if (melodyTimer) {
-      clearTimeout(melodyTimer);
-      melodyTimer = null;
+      bgMusic.pause();
+      isPlaying = false;
+      updateMusicButton();
+    } else {
+      try {
+        await bgMusic.play();
+        isPlaying = true;
+      } catch (err) {
+        isPlaying = false;
+      }
+      updateMusicButton();
     }
   });
 
